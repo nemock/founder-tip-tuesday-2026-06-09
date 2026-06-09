@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Founder Tip Tuesday · Week of June 9, 2026 · Base Reality Group</title>
+<meta name="description" content="Founder Tip Tuesday for the week of June 9, 2026 — your homepage headline's only job is to make a stranger think 'I'm in the right place.' Anthony Pierri of Fletch on how to write an H1, read through the lens of hard-tech founders who bury the value under the technology. From Base Reality Group, commercialization advisory for hard-tech founders." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --forest: #1E3A2F;
+    --forest-elevated: #234837;
+    --brass: #C9A24A;
+    --parchment: #F0E8D2;
+    --clay: #B5654A;
+    --near-black: #1A1A1A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--forest);
+    color: var(--parchment);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow: hidden;
+  }
+  .stage { position: fixed; inset: 0; }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 120px 110px 320px;
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 480ms ease, transform 480ms ease;
+    pointer-events: none;
+  }
+  .slide.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+  .slide-inner { width: 100%; max-width: 1100px; }
+
+  h1.display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700; font-size: clamp(64px, 7vw, 120px);
+    line-height: 1.02; letter-spacing: -0.03em; color: var(--parchment);
+  }
+  h1.display .italic { font-style: italic; color: var(--brass); }
+  h1.display .clay { color: var(--clay); }
+  h2.hl {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700; font-size: clamp(52px, 5.6vw, 92px);
+    line-height: 1.05; letter-spacing: -0.03em; color: var(--parchment);
+  }
+  h2.hl .italic { font-style: italic; color: var(--brass); }
+  p.lead {
+    font-size: clamp(20px, 1.6vw, 26px); line-height: 1.55;
+    color: rgba(240, 232, 210, 0.82); max-width: 900px; margin-top: 28px;
+  }
+  .eyebrow {
+    display: inline-block; background: var(--brass); color: var(--forest);
+    font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 8px 14px; border-radius: 999px; margin-bottom: 32px;
+  }
+  .rule { width: 96px; height: 3px; background: var(--brass); margin: 28px 0; }
+  .meta { font-size: 18px; color: rgba(240, 232, 210, 0.7); margin-top: 32px; font-weight: 500; }
+  .meta b { color: var(--parchment); font-weight: 600; }
+  .facts { list-style: none; margin-top: 16px; }
+  .facts li {
+    font-size: clamp(20px, 1.7vw, 28px); color: var(--parchment); padding: 18px 0;
+    border-bottom: 1px solid rgba(240, 232, 210, 0.14); display: flex; align-items: baseline; gap: 18px;
+  }
+  .facts li:last-child { border-bottom: none; }
+  .facts .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brass); flex-shrink: 0; transform: translateY(-4px); }
+
+  .pullquote {
+    font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 700;
+    font-size: clamp(40px, 4.4vw, 76px); line-height: 1.12; letter-spacing: -0.02em; color: var(--parchment);
+  }
+  .pullquote .brass { color: var(--brass); font-style: italic; }
+  .attrib { font-size: 18px; color: rgba(240, 232, 210, 0.7); margin-top: 28px; font-weight: 500; }
+  .attrib b { color: var(--parchment); font-weight: 600; }
+
+  .cta-block { text-align: center; }
+  .cta-url {
+    font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 700;
+    font-size: clamp(48px, 5vw, 80px); letter-spacing: -0.02em;
+  }
+  .cta-url a { color: var(--brass); text-decoration: none; border-bottom: 2px solid transparent; transition: border-color 180ms ease; }
+  .cta-url a:hover { border-bottom-color: var(--brass); }
+  .cta-sub { font-size: 22px; color: rgba(240, 232, 210, 0.75); margin-top: 36px; letter-spacing: 0.04em; }
+
+  /* left chapter sidebar */
+  .chapters {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 280px;
+    background: rgba(0, 0, 0, 0.32); border-right: 1px solid rgba(240, 232, 210, 0.08);
+    padding: 40px 28px; display: flex; flex-direction: column; gap: 4px; z-index: 5; overflow-y: auto;
+  }
+  .chapters .brand { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.15; color: var(--parchment); margin-bottom: 6px; }
+  .chapters .brand .italic { font-style: italic; color: var(--brass); }
+  .chapters .wk { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(240, 232, 210, 0.55); margin-bottom: 36px; }
+  .chapters .chapter {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px;
+    cursor: pointer; font-size: 15px; color: rgba(240, 232, 210, 0.62);
+    transition: background 180ms ease, color 180ms ease; user-select: none; border-left: 3px solid transparent;
+  }
+  .chapters .chapter:hover { color: var(--parchment); background: rgba(240, 232, 210, 0.04); }
+  .chapters .chapter.active { color: var(--parchment); background: rgba(201, 162, 74, 0.18); border-left-color: var(--brass); font-weight: 500; }
+  .chapters .chapter .num { font-variant-numeric: tabular-nums; font-size: 12px; color: rgba(240, 232, 210, 0.4); letter-spacing: 0.06em; font-weight: 500; min-width: 26px; }
+  .chapters .chapter.active .num { color: var(--brass); }
+
+  .counter { position: fixed; top: 28px; right: 36px; font-variant-numeric: tabular-nums; font-size: 15px; letter-spacing: 0.1em; color: rgba(240, 232, 210, 0.6); z-index: 5; }
+  .counter b { color: var(--parchment); font-weight: 600; }
+
+  /* bottom footer: nav buttons (left of center) + BRG link (right) */
+  .deck-nav { position: fixed; bottom: 22px; left: 308px; display: flex; align-items: center; gap: 14px; z-index: 6; }
+  .nav-btn {
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--parchment);
+    background: rgba(240, 232, 210, 0.06); border: 1px solid rgba(240, 232, 210, 0.22);
+    border-radius: 8px; padding: 8px 16px; cursor: pointer; transition: all 160ms ease;
+  }
+  .nav-btn:hover:not(:disabled) { color: var(--brass); border-color: var(--brass); background: rgba(201, 162, 74, 0.10); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .deck-nav .nav-hint { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(240, 232, 210, 0.35); margin-left: 8px; }
+  .deck-nav .nav-hint kbd { display: inline-block; padding: 2px 6px; border: 1px solid rgba(240, 232, 210, 0.2); border-radius: 3px; margin: 0 2px; font-family: 'Inter', sans-serif; font-size: 11px; }
+
+  .footer-tag { position: fixed; bottom: 28px; right: 36px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(240, 232, 210, 0.45); z-index: 5; }
+  .footer-tag a { color: inherit; text-decoration: none; border-bottom: 1px dotted rgba(201, 162, 74, 0.45); transition: color 180ms ease, border-color 180ms ease; }
+  .footer-tag a:hover { color: var(--brass); border-bottom-color: var(--brass); }
+  .footer-tag .brass { color: var(--brass); }
+
+  .slide[data-kind="cover"] { text-align: left; }
+  .slide[data-kind="cover"] h1.display { font-size: clamp(84px, 9vw, 160px); }
+</style>
+</head>
+<body>
+
+<aside class="chapters" id="chapters">
+  <div class="brand">Founder Tip <span class="italic">Tuesday</span></div>
+  <div class="wk">Week of June 9, 2026</div>
+</aside>
+
+<div class="counter" id="counter"><b>1</b> / 10</div>
+
+<main class="stage" id="stage">
+
+  <!-- Chapter 1: Open -->
+  <section class="slide active" data-chapter="1" data-kind="cover">
+    <div class="slide-inner">
+      <span class="eyebrow">Founder Tip Tuesday · Marketing</span>
+      <h1 class="display">The first <span class="italic">ten words.</span></h1>
+      <div class="rule"></div>
+      <p class="lead">The headline on your homepage is the most expensive real estate you own. It decides whether anyone reads the rest of the page, or just leaves.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 2: The problem -->
+  <section class="slide" data-chapter="2">
+    <div class="slide-inner">
+      <span class="eyebrow">The trap</span>
+      <h2 class="hl">We explain the <span class="italic">technology.</span></h2>
+      <p class="lead">We are builders, so the headline talks about the platform, the architecture, the breakthrough. The visitor cannot tell in two seconds what this is or who it is for, and they bounce. The product was never the problem. The first line was.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 3: Fletch's rule -->
+  <section class="slide" data-chapter="3">
+    <div class="slide-inner">
+      <span class="eyebrow">Fletch · Anthony Pierri</span>
+      <div class="pullquote">A headline's only job is to make a stranger think: <span class="brass">I'm in the right place.</span></div>
+      <p class="attrib"><b>Anthony Pierri</b>, Fletch · "How to write an H1," the FletchPMM newsletter</p>
+    </div>
+  </section>
+
+  <!-- Chapter 4: Two formulas -->
+  <section class="slide" data-chapter="4">
+    <div class="slide-inner">
+      <span class="eyebrow">Fletch's two formulas</span>
+      <ul class="facts">
+        <li><span class="dot"></span><span><b>Name the category</b>, then your edge inside it. The visitor instantly knows what you are and who you beat.</span></li>
+        <li><span class="dot"></span><span><b>Name the job</b> the customer is trying to get done, then your edge at doing it.</span></li>
+      </ul>
+      <p class="lead">You need only one. Either gives a reference point. The technology can wait until they are already reading.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 5: The example -->
+  <section class="slide" data-chapter="5">
+    <div class="slide-inner">
+      <span class="eyebrow">Category + edge, in the wild</span>
+      <div class="pullquote">"The website analytics tool built for <span class="brass">non-technical marketers.</span>"</div>
+      <p class="attrib">The analytics tool <b>Optise</b>, an example from Fletch's guide</p>
+    </div>
+  </section>
+
+  <!-- Chapter 6: What that line does -->
+  <section class="slide" data-chapter="6">
+    <div class="slide-inner">
+      <span class="eyebrow">What one line carries</span>
+      <ul class="facts">
+        <li><span class="dot"></span><span>The <b>category</b>: website analytics.</span></li>
+        <li><span class="dot"></span><span>The <b>implied competitor</b>: you already know it is up against Google Analytics.</span></li>
+        <li><span class="dot"></span><span>The <b>edge</b>: built for people who are not engineers.</span></li>
+      </ul>
+      <p class="lead">No jargon, and you know in a second whether it is for you.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 7: Three ways it fails -->
+  <section class="slide" data-chapter="7">
+    <div class="slide-inner">
+      <span class="eyebrow">How a headline dies</span>
+      <ul class="facts">
+        <li><span class="dot"></span><span><b>Too broad:</b> "automate your systems" gives no reference point at all.</span></li>
+        <li><span class="dot"></span><span><b>Too lofty:</b> "drive more revenue" is a claim no software actually earns.</span></li>
+        <li><span class="dot"></span><span><b>Pure fluff:</b> a line so generic it would sit on a competitor's site unchanged.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Chapter 8: The hard-tech move -->
+  <section class="slide" data-chapter="8">
+    <div class="slide-inner">
+      <span class="eyebrow">The move for hard tech</span>
+      <h2 class="hl">Lead with the <span class="italic">reference point.</span></h2>
+      <p class="lead">The clever physics, the thing you are genuinely proud of, earns its place lower down the page, after the visitor already knows they are in the right room. Up top, give them their bearings first.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 9: The move this week -->
+  <section class="slide" data-chapter="9">
+    <div class="slide-inner">
+      <span class="eyebrow">Do this week</span>
+      <h2 class="hl">Rewrite your <span class="italic">H1.</span></h2>
+      <p class="lead">Look at your own headline with fresh eyes. Pick one formula, a category or a job, add your real edge, and rewrite it. Ten minutes of work on the words a thousand people read before anything else.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 10: Close (CTA) -->
+  <section class="slide" data-chapter="10">
+    <div class="slide-inner cta-block">
+      <h2 class="hl" style="text-align:center;">Commercializing <span class="italic">hard tech.</span></h2>
+      <div class="rule" style="margin: 40px auto;"></div>
+      <div class="cta-url"><a href="https://baserealitygroup.com" target="_blank" rel="noopener">baserealitygroup.com</a></div>
+      <div class="cta-sub">Base Reality Group · Dave Saunders · Hard-tech founder advisory</div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="deck-nav" aria-label="Slide navigation">
+  <button id="prevBtn" class="nav-btn" aria-label="Previous slide">&larr; Prev</button>
+  <button id="nextBtn" class="nav-btn" aria-label="Next slide">Next &rarr;</button>
+  <span class="nav-hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> · <kbd>F</kbd> fullscreen</span>
+</nav>
+
+<div class="footer-tag"><a href="https://baserealitygroup.com" target="_blank" rel="noopener">Base Reality Group</a> <span class="brass">·</span> Founder Tip Tuesday</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const chaptersEl = document.getElementById('chapters');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  const CHAPTERS = [
+    { num: '01', name: 'Open' },
+    { num: '02', name: 'We explain the technology' },
+    { num: '03', name: "Fletch's rule" },
+    { num: '04', name: 'Two formulas' },
+    { num: '05', name: 'The Optise example' },
+    { num: '06', name: 'What one line carries' },
+    { num: '07', name: 'How a headline dies' },
+    { num: '08', name: 'Lead with the reference point' },
+    { num: '09', name: 'Rewrite your H1' },
+    { num: '10', name: 'Close' },
+  ];
+
+  CHAPTERS.forEach((ch, idx) => {
+    const el = document.createElement('div');
+    el.className = 'chapter';
+    el.dataset.chapter = String(idx + 1);
+    el.innerHTML = `<span class="num">${ch.num}</span><span>${ch.name}</span>`;
+    el.addEventListener('click', () => {
+      const first = slides.findIndex(s => s.dataset.chapter === String(idx + 1));
+      if (first >= 0) goTo(first);
+    });
+    chaptersEl.appendChild(el);
+  });
+
+  let current = 0;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.innerHTML = `<b>${current + 1}</b> / ${slides.length}`;
+    const activeCh = slides[current].dataset.chapter;
+    document.querySelectorAll('.chapters .chapter').forEach(el => {
+      el.classList.toggle('active', el.dataset.chapter === activeCh);
+    });
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+  }
+
+  function goTo(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') { goTo(0); }
+    else if (e.key === 'End') { goTo(slides.length - 1); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
